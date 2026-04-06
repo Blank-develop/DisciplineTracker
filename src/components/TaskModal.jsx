@@ -13,7 +13,7 @@ const defaultForm = {
   date: todayStr(),
 };
 
-export default function TaskModal({ task, onClose }) {
+export default function TaskModal({ task, onClose, defaultDate }) {
   const { addTask, editTask } = useApp();
   const isEdit = Boolean(task);
   const titleRef = useRef(null);
@@ -21,7 +21,7 @@ export default function TaskModal({ task, onClose }) {
   const [form, setForm] = useState(
     isEdit
       ? { title: task.title, description: task.description, difficulty: task.difficulty, date: task.date }
-      : defaultForm
+      : { ...defaultForm, date: defaultDate ?? todayStr() }
   );
   const [error, setError] = useState("");
 

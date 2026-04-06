@@ -3,10 +3,13 @@ import { Trophy, CheckCircle2, Target } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { getRank, getNextRank, rankProgress } from "../utils/helpers";
 
-export default function DailyScore() {
+export default function DailyScore({ tasks: propTasks, points: propPoints, completed: propCompleted }) {
   const { todayTasks, todayPoints, todayCompleted, totalPoints, streak } = useApp();
-  const totalCount = todayTasks.length;
-  const completionPct = totalCount > 0 ? Math.round((todayCompleted / totalCount) * 100) : 0;
+  const displayTasks = propTasks ?? todayTasks;
+  const displayPoints = propPoints ?? todayPoints;
+  const displayCompleted = propCompleted ?? todayCompleted;
+  const totalCount = displayTasks.length;
+  const completionPct = totalCount > 0 ? Math.round((displayCompleted / totalCount) * 100) : 0;
   const rank = getRank(totalPoints);
   const nextRank = getNextRank(totalPoints);
   const progress = rankProgress(totalPoints);
@@ -18,7 +21,7 @@ export default function DailyScore() {
         {/* Today's points */}
         <div className="bg-indigo-600 rounded-2xl p-4 text-white">
           <Trophy size={16} className="mb-2 opacity-80" />
-          <div className="text-2xl font-bold">{todayPoints}</div>
+          <div className="text-2xl font-bold">{displayPoints}</div>
           <div className="text-xs opacity-70 mt-0.5">pts today</div>
         </div>
 
@@ -26,7 +29,7 @@ export default function DailyScore() {
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
           <CheckCircle2 size={16} className="mb-2 text-emerald-500" />
           <div className="text-2xl font-bold text-slate-900 dark:text-white">
-            {todayCompleted}<span className="text-sm text-slate-400 font-normal">/{totalCount}</span>
+            {displayCompleted}<span className="text-sm text-slate-400 font-normal">/{totalCount}</span>
           </div>
           <div className="text-xs text-slate-400 mt-0.5">done</div>
         </div>
@@ -55,9 +58,9 @@ export default function DailyScore() {
             />
           </div>
           <div className="mt-2 text-xs text-slate-400">
-            {todayCompleted === totalCount && totalCount > 0
+            {displayCompleted === totalCount && totalCount > 0
               ? "🎉 All tasks done! Amazing work!"
-              : `${totalCount - todayCompleted} task${totalCount - todayCompleted !== 1 ? "s" : ""} remaining`}
+              : `${totalCount - displayCompleted} task${totalCount - displayCompleted !== 1 ? "s" : ""} remaining`}
           </div>
         </div>
       )}
