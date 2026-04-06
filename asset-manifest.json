@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/DisciplineTracker/static/css/main.2af17fa8.css",
+    "main.js": "/DisciplineTracker/static/js/main.9bffd9e7.js",
+    "index.html": "/DisciplineTracker/index.html",
+    "main.2af17fa8.css.map": "/DisciplineTracker/static/css/main.2af17fa8.css.map",
+    "main.9bffd9e7.js.map": "/DisciplineTracker/static/js/main.9bffd9e7.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2af17fa8.css",
+    "static/js/main.9bffd9e7.js"
+  ]
+}
